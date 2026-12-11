@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 영혼 캐릭터 성격테스트 | 상황극 성격검사지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 (인쇄 시 숨김) -->
+    <header class="top-nav no-print">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="처음으로 이동">
+        <span class="brand-dot"></span>
+        <span class="brand-title">SOUL CHARACTER TEST</span>
+      </div>
+      <div class="top-actions">
+        <a
+          href="https://gold000.tistory.com/m"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-blog-nav"
+        >
+          ✍️ 생활정보와 교육이야기
+        </a>
+        <button type="button" class="btn-ghost" id="openCatalogBtn">캐릭터 도감 (8종)</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- 1. 시작 화면 -->
+      <section id="startScreen" class="screen active no-print" aria-label="테스트 시작 화면">
+        <div class="hero-card">
+          <div class="hero-badge">12가지 상황극으로 알아보는 나</div>
+          <h1 class="hero-title">
+            나의 숨겨진<br />
+            <span class="highlight">영혼 캐릭터</span>는 누구일까?
+          </h1>
+          <p class="hero-desc">
+            일상 속 재미있는 12가지 에피소드에 답해보세요.<br />
+            나의 성향 밸런스 분석과 <strong>A4 인쇄·PDF 저장용 공식 캐릭터 리포트</strong>를 바로 만들어 드립니다.
+          </p>
+
+          <div class="hero-preview-strip" id="heroPreviewStrip" aria-hidden="true"></div>
+
+          <div class="name-input-group">
+            <label for="userNameInput">리포트에 표시할 이름 또는 닉네임 <span class="optional-tag">(선택)</span></label>
+            <input
+              type="text"
+              id="userNameInput"
+              maxlength="20"
+              placeholder="예: 홍길동, 감성여우 (비워두면 '탐험가'로 표시됩니다)"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary btn-lg" id="startTestBtn">
+              테스트 시작하기
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>⏱️ 소요 시간 약 2분</span>
+            <span>🎭 12개 상황극 문항</span>
+            <span>🖨️ A4 결과지 / PDF 지원</span>
+          </div>
+
+          <a
+            href="https://gold000.tistory.com/m"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="blog-promo-banner start-promo"
+          >
+            <div class="blog-promo-left">
+              <span class="blog-promo-badge">TISTORY · 생활정보와 교육이야기</span>
+              <div class="blog-promo-title">유용한 생활정보와 알찬 교육이야기가 궁금하다면?</div>
+              <div class="blog-promo-url">https://gold000.tistory.com/m</div>
+            </div>
+            <span class="blog-promo-cta">블로그 구경가기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. 문항 진행 화면 -->
+      <section id="quizScreen" class="screen no-print" aria-label="성격검사 문항 화면">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <div class="quiz-progress-meta">
+              <span class="quiz-step-text" id="quizStepText">1 / 12</span>
+              <span class="quiz-percent-text" id="quizPercentText">8%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quizBody">
+            <div class="episode-pill" id="episodeChapter">EP. 01</div>
+            <div class="episode-emoji" id="episodeEmoji" aria-hidden="true">💌</div>
+            <h2 class="episode-question" id="episodeSituation">문항 로딩 중...</h2>
+
+            <div class="options-list" id="optionsList"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button type="button" class="btn-ghost" id="prevQuestionBtn">← 이전 문항</button>
+            <button type="button" class="btn-ghost danger-text" id="quitQuizBtn">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 결과 리포트 화면 (웹 + A4 인쇄 공용) -->
+      <section id="resultScreen" class="screen" aria-label="성격검사 결과 리포트">
+        <!-- 웹 전용 상단 액션 바 -->
+        <div class="result-toolbar no-print">
+          <div class="toolbar-left">
+            <span class="toolbar-badge">✨ 분석 완료</span>
+            <span class="toolbar-hint">아래 결과지는 A4 한 장에 맞춰 인쇄·PDF 저장이 가능합니다.</span>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn-primary" id="printReportBtn">🖨️ A4 인쇄 / PDF 저장</button>
+            <button type="button" class="btn-secondary" id="copySummaryBtn">📋 결과 텍스트 복사</button>
+            <button type="button" class="btn-ghost" id="retakeBtn">↺ 다시 테스트하기</button>
+          </div>
+        </div>
+
+        <!-- 실제 A4 인쇄 대상 시트 -->
+        <article class="report-sheet" id="reportSheet">
+          <!-- 리포트 공식 헤더 -->
+          <header class="report-header">
+            <div class="report-brand-block">
+              <span class="report-kicker">SOUL CHARACTER PERSONALITY REPORT</span>
+              <h2 class="report-doc-title">성격유형 공식 진단 리포트</h2>
+            </div>
+            <div class="report-meta-grid">
+              <div class="meta-item">
+                <span class="meta-label">응시자</span>
+                <strong class="meta-value" id="reportUserName">탐험가</strong>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">검사 일시</span>
+                <strong class="meta-value" id="reportDate">2026.01.01</strong>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">유형 코드</span>
+                <strong class="meta-value" id="reportCode">EFP-A</strong>
+              </div>
+            </div>
+          </header>
+
+          <!-- 캐릭터 메인 히어로 -->
+          <section class="report-hero" id="reportHero">
+            <div class="character-art-wrap" id="resultCharacterSvg"></div>
+            <div class="character-info-wrap">
+              <div class="character-type-pill" id="resultTypePill">유형 코드 · EFP</div>
+              <h1 class="character-name" id="resultCharacterName">반짝이는 축제의 여우</h1>
+              <p class="character-eng" id="resultCharacterEng">Sparkling Festival Fox</p>
+              <p class="character-tagline" id="resultTagline">한 줄 소개</p>
+              <div class="keyword-list" id="resultKeywords"></div>
+            </div>
+          </section>
+
+          <!-- 핵심 성향 요약 + 모험/안정 서브 뱃지 -->
+          <section class="report-summary-row">
+            <div class="report-box summary-box">
+              <h3 class="section-heading">✨ 나의 영혼 캐릭터 프로필</h3>
+              <p class="summary-text" id="resultSummary"></p>
+            </div>
+            <div class="report-box badge-box" id="adventureBadgeBox">
+              <div class="sub-badge-icon" id="adventureBadgeIcon">🚀</div>
+              <div class="sub-badge-label">숨겨진 부캐 성향</div>
+              <div class="sub-badge-title" id="adventureBadgeTitle">설렘을 찾는 탐험가</div>
+              <p class="sub-badge-desc" id="adventureBadgeDesc"></p>
+            </div>
+          </section>
+
+          <!-- 4대 성향 밸런스 차트 -->
+          <section class="report-box axes-section">
+            <h3 class="section-heading">📊 4대 핵심 성향 밸런스</h3>
+            <div class="axes-grid" id="resultAxesGrid"></div>
+          </section>
+
+          <!-- 상황별 행동 패턴 3단 카드 -->
+          <section class="report-box behaviors-section">
+            <h3 class="section-heading">🎭 상황별 나만의 행동 패턴</h3>
+            <div class="behaviors-grid">
+              <div class="behavior-item">
+                <div class="behavior-title">💼 일·프로젝트할 때</div>
+                <p id="behaviorWork"></p>
+              </div>
+              <div class="behavior-item">
+                <div class="behavior-title">🤝 사람들과 어울릴 때</div>
+                <p id="behaviorSocial"></p>
+              </div>
+              <div class="behavior-item">
+                <div class="behavior-title">🔋 스트레스·휴식할 때</div>
+                <p id="behaviorStress"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 케미 & 맞춤 처방전 -->
+          <section class="report-bottom-row">
+            <div class="report-box chemistry-box">
+              <h3 class="section-heading">💞 캐릭터 케미 분석</h3>
+              <div class="chemistry-cards">
+                <div class="chem-card best" id="bestMatchCard" role="button" tabindex="0">
+                  <div class="chem-label">환상의 찰떡궁합</div>
+                  <div class="chem-body">
+                    <div class="chem-mini-art" id="bestMatchSvg"></div>
+                    <div>
+                      <div class="chem-name" id="bestMatchName"></div>
+                      <div class="chem-code" id="bestMatchCode"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="chem-card caution" id="cautionMatchCard" role="button" tabindex="0">
+                  <div class="chem-label">배울 점이 많은 반대 케미</div>
+                  <div class="chem-body">
+                    <div class="chem-mini-art" id="cautionMatchSvg"></div>
+                    <div>
+                      <div class="chem-name" id="cautionMatchName"></div>
+                      <div class="chem-code" id="cautionMatchCode"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-box prescription-box">
+              <h3 class="section-heading">💌 오늘의 맞춤 처방전</h3>
+              <p class="prescription-text" id="resultPrescription"></p>
+              <div class="lucky-row">
+                <span class="lucky-label">🍀 행운의 아이템</span>
+                <strong class="lucky-value" id="resultLuckyItem"></strong>
+              </div>
+            </div>
+          </section>
+
+          <footer class="report-footer">
+            <span>본 리포트는 상황극 성격검사지(Soul Character Test) 응답을 바탕으로 자동 생성되었습니다.</span>
+            <span class="report-footer-right">
+              <span class="report-blog-link">생활정보와 교육이야기 · https://gold000.tistory.com/m</span>
+              <span id="reportIdText">REPORT #SCT-0000</span>
+            </span>
+          </footer>
+        </article>
+
+        <!-- 결과 화면 하단 티스토리 홍보 배너 (웹 전용) -->
+        <a
+          href="https://gold000.tistory.com/m"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="blog-promo-banner result-promo no-print"
+        >
+          <div class="blog-promo-left">
+            <span class="blog-promo-badge">TISTORY · 생활정보와 교육이야기</span>
+            <div class="blog-promo-title">성격테스트가 재미있으셨나요? 「생활정보와 교육이야기」에서 더 많은 글을 만나보세요!</div>
+            <div class="blog-promo-url">https://gold000.tistory.com/m</div>
+          </div>
+          <span class="blog-promo-cta">블로그 바로가기 →</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <!-- 전체 캐릭터 도감 모달 (인쇄 시 숨김) -->
+  <div class="modal-backdrop no-print" id="catalogModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="catalogModalTitle">전체 영혼 캐릭터 도감 (8종)</h2>
+          <p class="modal-subtitle">3가지 핵심 성향(외향/내향 · 감성/논리 · 즉흥/계획) 조합으로 탄생한 8가지 캐릭터입니다.</p>
+        </div>
+        <button type="button" class="btn-icon" id="closeCatalogBtn" aria-label="도감 닫기">✕</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+
+  <!-- 복사 완료 토스트 -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
