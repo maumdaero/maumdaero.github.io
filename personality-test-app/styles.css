@@ -108,6 +108,28 @@ body {
   transform: translateY(-1px);
 }
 
+.btn-hub-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  background: #e6f2ef;
+  color: #1e5f54;
+  border: 1px solid #9ccfc4;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+
+.btn-hub-nav:hover {
+  background: #1e5f54;
+  border-color: #1e5f54;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* 티스토리 블로그 홍보 배너 */
 .blog-promo-banner {
   display: flex;
